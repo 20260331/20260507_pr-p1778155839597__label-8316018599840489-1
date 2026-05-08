@@ -2,17 +2,19 @@
 
 ## 1 How to Run
 
+### 重要说明
+由于项目使用了 ES 模块（`import/export` 语法），**不能直接用 `file://` 协议打开 HTML 文件**，必须通过 HTTP 服务器访问。
+
 ### 本地开发
-1. 直接在浏览器中打开 `frontend-admin/index.html` 文件即可使用。
-2. 或者使用简单的 HTTP 服务器（推荐）：
-   ```bash
-   cd frontend-admin
-   # 使用 Python
-   python3 -m http.server 8000
-   # 或使用 Node.js
-   npx serve .
-   ```
-3. 在浏览器中打开 http://localhost:8000。
+使用简单的 HTTP 服务器：
+```bash
+cd frontend-admin
+# 使用 Python
+python3 -m http.server 8000
+# 或使用 Node.js
+npx serve .
+```
+然后在浏览器中打开 http://localhost:8000。
 
 ### Docker 部署
 1. 确保已安装 Docker 和 Docker Compose。
@@ -64,13 +66,14 @@
 └── frontend-admin/             # 前端应用目录
     ├── index.html              # 主 HTML 文件（页面结构和布局）
     ├── styles.css              # 全局样式文件（原生 CSS，包含所有样式定义）
-    ├── app.js                  # 主 JavaScript 文件（包含所有功能逻辑）
-    │   ├── 状态管理            # 应用状态（样式、装饰、特效等）
-    │   ├── Toast 消息系统      # 用户提示消息
-    │   ├── SVG 圣诞树绘制      # 三种样式的圣诞树渲染
-    │   ├── Canvas 雪花动画     # 雪花飘落效果
-    │   ├── 拖放装饰品功能      # 装饰品的添加、移动、删除
-    │   └── 音频控制            # 背景音乐播放控制
+    ├── js/                     # JavaScript 模块目录（ES 模块化架构）
+    │   ├── main.js             # 应用入口，事件绑定和初始化
+    │   ├── state.js            # 状态管理模块
+    │   ├── toast.js            # Toast 消息提示模块
+    │   ├── audio.js            # 音频控制模块（背景音乐）
+    │   ├── tree-renderer.js    # SVG 树绘制模块（三种样式）
+    │   ├── snow-animation.js   # Canvas 雪花动画模块
+    │   └── decorations.js      # 装饰品管理模块（添加、拖拽、删除）
     ├── Dockerfile              # Docker 构建文件（Nginx 服务）
     ├── DESIGN_GUIDELINES.md    # 设计指南文档
     └── screenshots/            # 应用效果截图目录
@@ -80,10 +83,16 @@
 ```
 
 ### 文件说明
-- **index.html**: 包含完整的页面 HTML 结构，包括 Header、控制面板、画布区域和 Footer
+- **index.html**: 包含完整的页面 HTML 结构，使用 `<script type="module">` 引入 ES 模块入口
 - **styles.css**: 包含所有 CSS 样式定义，使用原生 CSS 实现，无任何框架依赖
-- **app.js**: 包含所有 JavaScript 功能逻辑，包括状态管理、DOM 操作、事件处理等
-- **Dockerfile**: 使用 Nginx Alpine 镜像，直接复制静态文件到 Nginx 服务目录
+- **js/main.js**: 应用入口文件，负责 DOMContentLoaded 时的初始化和事件绑定
+- **js/state.js**: 集中管理应用状态（样式、装饰、特效开关等）
+- **js/toast.js**: Toast 消息提示系统
+- **js/audio.js**: 背景音乐的初始化和播放控制
+- **js/tree-renderer.js**: 三种风格（经典/雪景/霓虹）的 SVG 树绘制
+- **js/snow-animation.js**: Canvas 粒子雪花动画
+- **js/decorations.js**: 装饰品的创建、渲染、拖拽和删除逻辑
+- **Dockerfile**: 使用 Nginx Alpine 镜像，复制静态文件和 js 模块目录到 Nginx 服务目录
 
 ### 效果演示
 
