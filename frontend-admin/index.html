@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交互式圣诞树</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-decorations">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="logo-container">
+          <div class="logo-glow"></div>
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="header-title">
+          <h1><span class="title-main">圣诞树</span><span class="title-accent">创作器</span></h1>
+          <p class="title-sub">交互式节日体验</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="version-badge">
+          <span>v1.0.0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Control Panel -->
+      <aside class="control-panel">
+        <div class="card">
+          <!-- Settings Header -->
+          <div class="settings-header">
+            <div class="header-bg"></div>
+            <div class="header-content">
+              <div class="icon-wrapper">
+                <div class="icon-glow"></div>
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"/>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h2>设置</h2>
+                <p class="header-subtitle">自定义您的圣诞树</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Content -->
+          <div class="settings-content">
+            <!-- Tree Style -->
+            <div class="setting-group">
+              <label class="setting-label">圣诞树样式</label>
+              <div class="style-buttons">
+                <button class="style-btn" data-style="classic">经典</button>
+                <button class="style-btn" data-style="snowy">雪景</button>
+                <button class="style-btn" data-style="neon">霓虹</button>
+              </div>
+            </div>
+
+            <!-- Effects -->
+            <div class="setting-group">
+              <label class="setting-label">特效</label>
+              <div class="effect-buttons">
+                <button class="effect-btn" data-effect="snow">
+                  <svg class="effect-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M2 12h20M6 6l12 12M6 18L18 6"/>
+                  </svg>
+                  <span>雪花</span>
+                </button>
+                <button class="effect-btn" data-effect="music">
+                  <svg class="effect-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18V5l12-2v13M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                  </svg>
+                  <span>音乐</span>
+                </button>
+                <button class="effect-btn" data-effect="lights">
+                  <span class="light-indicator"></span>
+                  <span>灯光</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorations Section -->
+          <div class="decorations-section">
+            <div class="decorations-header">
+              <div class="icon-wrapper">
+                <div class="icon-glow"></div>
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </div>
+              </div>
+              <h2>装饰</h2>
+            </div>
+
+            <div class="decoration-buttons">
+              <button class="decoration-btn" data-type="star" data-color="#FFD700">
+                <span class="decoration-emoji">⭐</span>
+                <span>星星</span>
+              </button>
+              <button class="decoration-btn" data-type="ornament" data-color="#D42426">
+                <span class="decoration-emoji">🔴</span>
+                <span>红球</span>
+              </button>
+              <button class="decoration-btn" data-type="ornament" data-color="#F8B229">
+                <span class="decoration-emoji">🟡</span>
+                <span>金球</span>
+              </button>
+              <button class="decoration-btn" data-type="gift" data-color="#1E88E5">
+                <span class="decoration-emoji">🎁</span>
+                <span>礼物</span>
+              </button>
+              <button class="decoration-btn" data-type="light" data-color="#FFFF00">
+                <span class="decoration-emoji">💡</span>
+                <span>彩灯</span>
+              </button>
+            </div>
+
+            <div class="tip-box">
+              <p>💡 <span class="tip-bold">提示：</span> 拖拽装饰品可在树上重新定位</p>
+            </div>
+
+            <button class="clear-btn">
+              <svg class="clear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              <span>清空全部</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Canvas Area -->
+      <div class="canvas-area">
+        <div class="canvas-bg"></div>
+        <div class="canvas-overlay"></div>
+        <div class="canvas-glow"></div>
+        <div class="canvas-container">
+          <!-- SVG Tree -->
+          <svg id="tree-svg" class="tree-svg" viewBox="0 0 400 600"></svg>
+
+          <!-- Decoration Layer -->
+          <div id="decoration-layer" class="decoration-layer"></div>
+
+          <!-- Snow Canvas -->
+          <canvas id="snow-canvas" class="snow-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© 2026 交互式圣诞树项目</p>
+      <div class="footer-tech">
+        <span>使用</span>
+        <span class="tech-badge">HTML5</span>
+        <span class="tech-badge">CSS3</span>
+        <span class="tech-badge">Canvas</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
